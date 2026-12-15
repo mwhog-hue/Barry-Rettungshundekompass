@@ -1,48 +1,148 @@
-# BARRY – Der Rettungshundekompass
+# BARRY – der Rettungshunde-Kompass Kurhessen-Waldeck
 
-Offline-Anwendung für Organisation, Ausbildung, Trainingsdokumentation und Einsatzunterstützung einer Rettungshundestaffel.
+Version 3.20 · Stand 15.12.2026
 
-## Diese Version: datenfrei für Testnutzer/Vertrieb
+BARRY ist eine Offline-App für die Ausbildung in der Rettungshundearbeit. Man nutzt sie zum Üben und zum Nachschlagen.
+Diese Fassung ist für die DRK-Rettungshundestaffeln in Kurhessen-Waldeck gedacht. Jede Staffel richtet sie für sich selbst ein.
+Sie startet **leer**. Mitglieder, Hunde, Termine, Trainingsgelände, Fahrzeuge und Bücher der Rettungshundestaffel Region Kassel sind nicht enthalten.
 
-Diese `index.html` enthält **keine** Mitglieder-, Hunde- oder Termindaten Ihrer eigenen Staffel – die Ausbildungsinhalte (DRK-Module, Übungskatalog usw.) sind allgemeines Trainingswissen, keine Staffeldaten. Ein Gerät, auf dem diese Datei zum ersten Mal geöffnet wird, startet automatisch mit genau einem Zugang: Benutzername/Name **Admin**, Passwort **admin** (muss beim ersten Login geändert werden).
+## Was enthalten ist
 
-Für die Erstbefüllung neuer Nutzer gibt es zwei Wege, die sich kombinieren lassen:
-- **Einzeln über die App**: Als Admin unter *Verwaltung → Personen/Hunde* anlegen.
-- **Schnellstart per Tabelle**: Unter *Verwaltung → Datensicherung → „Schnellstart: Mitglieder & Hunde aus Tabelle"* eine CSV-Vorlage herunterladen, in Excel/Calc ausfüllen und direkt wieder einlesen – anders als der normale Import werden die Zeilen dabei zum Bestand **hinzugefügt**, nichts wird ersetzt. Alle so angelegten Personen erhalten das Startpasswort `start`.
+- Übungsrad (Glücksrad) mit allen Übungsmodulen
+- Fachfragen und Lernfragen mit Probeprüfung
+- Taschenkarten. Die beiden Kasseler Karten zu Funk/Fahrzeug und Fahrzeugcheck/Tankkarte sind entfernt.
+- Kalender, Ausbildungsplanung, Teilnahme, Dienstnachweis und Verwaltung für die eigene Staffel, mit vollem Funktionsumfang
+- Verbund-Überblick über Personal, Führungskräfte, Fahrzeuge und Material der Nachbarstaffeln (siehe unten)
+- Digitales Buchregal. Es ist zunächst leer; die Bücher werden als Dateien eingelesen (siehe unten).
+- Unterlagen-Bibliothek. Sie ist zunächst leer; Unterlagenpakete lassen sich einlesen.
 
-## Nutzung
+## Unterschiede zur staffelinternen BARRY (Region Kassel)
 
-- **Im Browser öffnen:** `https://<benutzername>.github.io/<repository>/`
-- **Als App installieren:**
-  - Android/Chrome: Menü → „App installieren“
-  - iPhone/Safari: Teilen → „Zum Home-Bildschirm“
-  - Windows (Chrome/Edge): Installationssymbol in der Adressleiste
-- Nach dem ersten Öffnen startet BARRY auch ohne Internetverbindung.
+| | BARRY Kassel | BARRY Kurhessen-Waldeck |
+|---|---|---|
+| Daten der Staffel Kassel | ja | nein |
+| Lehrbuch (Band 1), Praxisband (Band 2), Trainingsbuch | fest eingebaut | nur als Datei einlesbar |
+| Trainingsorte, Fahrzeuge, Adresse, Logo | Kassel | trägt jede Staffel selbst ein |
+| Speicher im Browser | `barry-core-v1` … | `barry-verbund-v1` … (getrennt) |
+| Offline-Speicher (Service Worker) | Präfix `Barry-` | Präfix `BarryKW-` |
 
-## Datenschutz
+Beide Fassungen können auf demselben Gerät und unter derselben Internetadresse liegen, ohne sich gegenseitig Daten zu überschreiben.
 
-- Alle Daten bleiben **ausschließlich lokal im Browser des jeweiligen Geräts**.
-- Dieses Repository enthält nur die Anwendung selbst, **keine Mitglieder-, Hunde- oder Termindaten**.
-- Es gibt keinen automatischen Abgleich zwischen Geräten. Daten werden bewusst per Export/Import übertragen (Verwaltung → Datensicherung).
+## Installation
 
-## Dateien
+1. Alle Dateien dieses Ordners zusammen auf einen Webserver mit HTTPS legen, zum Beispiel GitHub Pages:
+   - `index.html`
+   - `sw.js`
+   - `manifest.webmanifest`
+   - `favicon.ico`
+   - `kw-icon-192.png`
+   - `kw-icon-512.png`
+   - `kw-apple-touch-icon.png`
+   - `kw-favicon-32.png`
+2. Die Adresse im Browser öffnen.
+3. Die App installieren:
+   - Android/Chrome: Menü → „App installieren“.
+   - iPhone/Safari: Teilen → „Zum Home-Bildschirm“.
+4. Nach dem ersten Öffnen funktioniert BARRY auch ohne Internet.
 
-| Datei | Zweck |
+**Wichtig:** Das Repository auf GitHub ist öffentlich. Dorthin gehören nur die Dateien oben, niemals:
+- Datensicherungen
+- Mitgliederlisten
+- Buchdateien
+- Unterlagen
+- Zugangspakete
+
+## Erste Einrichtung (Staffelleitung)
+
+1. Beim ersten Start „Ich richte BARRY für die Staffel ein (Staffelleitung/Admin)“ wählen.
+   - Einmalig mit Name **Admin** und Passwort **admin** anmelden.
+   - BARRY verlangt danach sofort ein eigenes Passwort.
+   - Dann den Namen der Staffel eintragen, zum Beispiel „DRK Rettungshundestaffel Korbach“, und die eigene Person als Leitung anlegen.
+2. Unter Organisation die Trainingsgelände der eigenen Staffel eintragen. Mehrere Orte lassen sich mit „Mehrere Orte aus Datei einlesen“ auf einmal übernehmen (GPX, KML oder JSON mit Koordinaten).
+3. Fahrzeuge, Adresse und Logo für die Ausdrucke unter Verwaltung eintragen.
+4. Mitglieder anlegen und ihnen über Zugangspakete den Zugang geben.
+
+Den Namen der Staffel bitte genau und dauerhaft gleich schreiben. BARRY erkennt an ihm, welche Kalenderdateien von der eigenen Staffel stammen.
+
+## Bücher einlesen
+
+Bücher erhaltet ihr als Dateien (`BARRY_Buch_….json`) von der Rettungshundestaffel Region Kassel. Ob ein Buch weitergegeben wird, entscheidet die Leitung, die es erhalten hat.
+
+So liest du ein Buch ein:
+1. Wissen & Material → Unterlagen & Ausbildungshandbuch öffnen.
+2. Das Buchregal öffnen.
+3. Auf „Buchdatei einlesen“ tippen.
+
+Die Bücher bleiben nur auf diesem Gerät gespeichert.
+
+| Datei | Für wen |
 |---|---|
-| `index.html` | die komplette Anwendung |
-| `manifest.webmanifest` | App-Name, Symbole, Startverhalten |
-| `sw.js` | Offline-Start |
-| `icon-*.png` | App-Symbole |
-| `.nojekyll` | verhindert die Jekyll-Verarbeitung durch GitHub Pages |
+| Band 1 Lehrbuch, Band 2 Praxisband, Trainingsbuch | Mitglieder und Ausbildende |
+| Band 3 Ausbilderhandbuch, Einbändige Ausgabe | **nur Ausbildende** – nicht in Messenger-Gruppen, nicht auf GitHub |
 
-## Update auf eine neue Version
+## Kalender anderer Staffeln
 
-1. `index.html` ersetzen.
-2. In `sw.js` den Wert `CACHE_VERSION` erhöhen, z. B. `barry-1.8` → `barry-1.9`.
-   Ohne diese Änderung zeigen bereits installierte Geräte weiterhin die alte Version.
+Unter Organisation & Termine → Kalender → „🗓️ Kalender anderer Staffeln“ liest du die Ausbildungspläne von Kassel, Hofgeismar, Korbach, Schwalm-Eder oder weiteren Staffeln ein. Möglich sind ein BARRY-Kalender (`.json`) oder eine Kalenderdatei (`.ics`).
 
-## Gemeinsamer Datenaustausch
+- Mit der Auswahl oben im Kalender zeigst du an:
+  - die eigene Staffel (Hauptanzeige),
+  - eine einzelne andere Staffel,
+  - oder alle Staffeln zusammen.
+- 🔒 Termine anderer Staffeln kannst du nur **ansehen**. Ändern oder löschen kann sie nur die Staffel selbst; Neues kommt mit ihrer nächsten Datei.
+- Jede Kalenderdatei ab BARRY 3.19 trägt eine **Staffel-Kennung**. BARRY ordnet die Datei danach zu:
+  - Eine Datei der eigenen Staffel wird hier abgewiesen.
+  - Kommt der Plan einer anderen Staffel versehentlich über „Terminplan einlesen“, bleiben die eigenen Termine unverändert. BARRY bietet stattdessen an, ihn als fremden Kalender anzuzeigen.
+- Den eigenen Plan für Nachbarstaffeln gibst du mit **„🤝 Kalender für andere Staffeln“** aus. Diese Datei enthält:
+  - nur die Ansicht für Mitglieder,
+  - keine Löschvermerke,
+  - keine Koordinaten der Trainingsorte,
+  - keinen Km-Satz,
+  - keine internen Hinweise.
 
-BARRY tauscht Team-Stammdaten im Format „RHS Exchange v2“ mit den eigenständigen Apps aus:
-Einsatzprotokoll, RH-Flächensuchassistent, RH-Mantrailing-Assistent, RH-Trümmersuchassistent und Pfotenalltag (nur Empfang).
-Der Austausch wird immer bewusst vom Benutzer ausgelöst.
+## Verbund-Überblick: Personal, Führung, Fahrzeuge, Material
+
+Unter Organisation & Termine → **🤝 Verbund** sieht die Führung die Angaben aller Staffeln im Überblick, damit man sich im gemeinsamen Einsatz gegenseitig unterstützen kann:
+- Kennzahlen je Staffel und als Summe Verbund: geprüfte Teams, Teams in Ausbildung, Helfer, Führungskräfte (TF/GF/ZF/VF), Ausbilder, Fahrzeuge mit Sitz- und Hundeplätzen, BOS-Funk, Sanitätsmaterial.
+- Liste der Führungskräfte.
+- Alle Blätter der Erfassungsliste als Tabellen: Teams, Helfer, Fahrzeuge, Sanitätsmaterial, Funk, Einsatzleitung und allgemeines Einsatzmaterial.
+
+Wer es sieht:
+- Den Reiter sehen nur die Staffelleitung und Führungskräfte (GF, ZF, VF).
+- Die eigene Staffel erscheint bei Leitung und Ausbildenden. Nur deren Geräte haben den vollständigen Bestand.
+
+Austausch:
+- **📤 Verbund-Meldung ausgeben** (nur Leitung): Die Datei ist verschlüsselt und trägt die Staffel-Kennung. Sie enthält Namen, Hunde und Qualifikationen, aber kein Telefon und keine E-Mail. Das Passwort gebt ihr getrennt von der Datei weiter.
+- **📥 Verbund-Datei einlesen**: Möglich sind die Verbund-Meldung einer anderen Staffel oder ihre ausgefüllte Excel-Liste „Erfassung Personal und Material“.
+- **⤓ Gesamt-Excel aller Staffeln** (nur Leitung): die Erfassungsliste mit allen eingelesenen Staffeln und der Übersicht „Summe Verbund“.
+
+Schutz der Daten:
+- Angaben anderer Staffeln sind nur zum Ansehen (🔒). Neues kommt mit ihrer nächsten Datei.
+- Die Angaben bleiben nur auf dem Gerät, auf dem sie eingelesen wurden. Sie gehen in keine Zugangs-, Staffel- oder Gemeinsam-Pakete.
+- Namen erscheinen in BARRY wie sonst außerhalb der Verwaltung als „Vorname N.“. Vollständig stehen sie in der Gesamt-Excel.
+- Die Staffel-Kennung für die Listen ergibt sich aus dem Staffelnamen. Ändern kannst du sie unter Verwaltung → Stärkemeldung & Listen.
+
+## Unterlagen
+
+Unterlagenpakete (ZIP) liest du über „📦 Unterlagenpaket einlesen“ ein. Die mitgegebenen Angaben werden übernommen, auch wenn die Unterlage in der eigenen Bibliothek noch nicht verzeichnet ist: Titel, Ordner, Art, Herausgeber und Stand.
+
+Eigene Unterlagen gibst du mit „📤 Meine Unterlagen weitergeben“ weiter.
+
+Unterlagen mit dem Vermerk „Nur für den Dienstgebrauch“ werden nicht weitergegeben. Das gilt insbesondere für den Fachfragenkatalog des DRK.
+
+## Daten und Datenschutz
+
+- Alle Daten bleiben im Browser des jeweiligen Geräts. Es gibt keinen Server und kein Konto.
+- Datensicherungen regelmäßig unter Verwaltung → Datensicherung erstellen und sicher aufbewahren.
+- Sicherungen, Mitgliederlisten und Zugangspakete enthalten personenbezogene Daten. Sie werden nur im nötigen Kreis weitergegeben, nicht per Messenger.
+
+## Aktualisieren
+
+1. Bei einer neuen Version immer **`index.html` und `sw.js` gemeinsam** ersetzen.
+2. In `sw.js` die Versionsnummer in `CACHE_VERSION` hochzählen.
+3. Beim nächsten Öffnen holen sich die Geräte die neue Fassung. Die gespeicherten Daten bleiben erhalten.
+
+## Herausgeberin
+
+Michaela Weiße, DRK Rettungshundestaffel Region Kassel.
+Bei Programmierung und Aufbereitung wurde KI unterstützend eingesetzt (Claude, Anthropic).
+Fachliche Quellenangaben in den Übungen und Fragen nennen weiterhin die Kasseler Unterlagen, aus denen sie stammen.
