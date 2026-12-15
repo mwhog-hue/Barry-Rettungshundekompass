@@ -1,6 +1,6 @@
 # BARRY – der Rettungshunde-Kompass Kurhessen-Waldeck
 
-Version 3.20 · Stand 15.12.2026
+Version 3.21 · Stand 15.12.2026
 
 BARRY ist eine Offline-App für die Ausbildung in der Rettungshundearbeit. Man nutzt sie zum Üben und zum Nachschlagen.
 Diese Fassung ist für die DRK-Rettungshundestaffeln in Kurhessen-Waldeck gedacht. Jede Staffel richtet sie für sich selbst ein.
@@ -128,6 +128,29 @@ Unterlagenpakete (ZIP) liest du über „📦 Unterlagenpaket einlesen“ ein. D
 Eigene Unterlagen gibst du mit „📤 Meine Unterlagen weitergeben“ weiter.
 
 Unterlagen mit dem Vermerk „Nur für den Dienstgebrauch“ werden nicht weitergegeben. Das gilt insbesondere für den Fachfragenkatalog des DRK.
+
+## Hund im Ruhestand oder ausgeschieden
+
+Im Hunde-Fenster unter **Status** stehen zur Wahl:
+- aktiv
+- im Ruhestand (Rente)
+- ausgeschieden (z. B. abgegeben, verstorben)
+- inaktiv / archiviert
+
+Dazu gehört ein Datum „seit“. Für die Prüfungen eines Hundes im Ruhestand oder eines ausgeschiedenen Hundes mahnt BARRY keine Wiederholung mehr an; dort steht dann „Wiederholung entfällt“. Die Nachweise bleiben erhalten. Mit „♻️ Wiederherstellen“ wird der Hund wieder aktiv.
+
+## Gerät zurücksetzen
+
+Den Knopf gibt es unter Mein Profil, unter Verwaltung → Datensicherung und am Anmeldebildschirm.
+
+Zur Wahl stehen zwei Umfänge:
+- **Nur den BARRY-Bestand:** Personen, Hunde, Termine, Trainings, Anmeldung und Sicherheitskopien.
+- **Alles von BARRY auf diesem Gerät:** zusätzlich Unterlagen, Anlagen, Bücher, Trainingstagebuch, Übungsrad-Stand und Offline-Speicher.
+
+So ist es abgesichert:
+- Bestätigt wird durch Eintippen von LÖSCHEN und eine letzte Rückfrage.
+- Die Leitung bekommt vorher „Bestand jetzt sichern“ angeboten.
+- Es wird nur diese Fassung gelöscht. Die Kasseler BARRY und andere Apps unter derselben Adresse bleiben unberührt.
 
 ## Daten und Datenschutz
 
