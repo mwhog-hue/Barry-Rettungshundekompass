@@ -1,6 +1,6 @@
 # BARRY – der Rettungshunde-Kompass Kurhessen-Waldeck
 
-Version 3.21 · Stand 15.12.2026
+Version 3.21 (Service Worker 3.21.1) · Stand 15.12.2026
 
 BARRY ist eine Offline-App für die Ausbildung in der Rettungshundearbeit. Man nutzt sie zum Üben und zum Nachschlagen.
 Diese Fassung ist für die DRK-Rettungshundestaffeln in Kurhessen-Waldeck gedacht. Jede Staffel richtet sie für sich selbst ein.
