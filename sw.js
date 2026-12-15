@@ -7,7 +7,7 @@
      (z. B. eine frühere BARRY-Version, die hier vorher lag) – Caches anderer Apps bleiben;
    - Antworten kommen nur aus dem eigenen Cache, nie aus fremden. */
 const CACHE_PREFIX = 'BarryKW-';   // eigenes Präfix: räumt nie die Caches der Kasseler BARRY auf
-const CACHE_VERSION = CACHE_PREFIX + '3.21.1';   // bei jeder Veröffentlichung hochzählen
+const CACHE_VERSION = CACHE_PREFIX + '3.25';   // bei jeder Veröffentlichung hochzählen
 const APP_DATEIEN = [
   './',
   './index.html',

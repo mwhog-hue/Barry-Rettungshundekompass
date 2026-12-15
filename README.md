@@ -1,6 +1,6 @@
 # BARRY – der Rettungshunde-Kompass Kurhessen-Waldeck
 
-Version 3.21 (Service Worker 3.21.1) · Stand 15.12.2026
+Version 3.25 · Stand 15.12.2026
 
 BARRY ist eine Offline-App für die Ausbildung in der Rettungshundearbeit. Man nutzt sie zum Üben und zum Nachschlagen.
 Diese Fassung ist für die DRK-Rettungshundestaffeln in Kurhessen-Waldeck gedacht. Jede Staffel richtet sie für sich selbst ein.
@@ -13,6 +13,7 @@ Sie startet **leer**. Mitglieder, Hunde, Termine, Trainingsgelände, Fahrzeuge u
 - Taschenkarten. Die beiden Kasseler Karten zu Funk/Fahrzeug und Fahrzeugcheck/Tankkarte sind entfernt.
 - Kalender, Ausbildungsplanung, Teilnahme, Dienstnachweis und Verwaltung für die eigene Staffel, mit vollem Funktionsumfang
 - Verbund-Überblick über Personal, Führungskräfte, Fahrzeuge und Material der Nachbarstaffeln (siehe unten)
+- Sanitätsdienst zum Nachlesen (Wissen & Material): 18 Lesekapitel (erste Minute, xABCDE, Sanitätskraft, Rettung, Hygiene, PSNV, Recht, Kindernotfälle, Reanimation, Einsatzablauf, Lagemeldung, MANV/MTF) mit Stichwortsuche – Selbstlernmaterial ohne Fortbildungsanrechnung
 - Digitales Buchregal. Es ist zunächst leer; die Bücher werden als Dateien eingelesen (siehe unten).
 - Unterlagen-Bibliothek. Sie ist zunächst leer; Unterlagenpakete lassen sich einlesen.
 
@@ -151,6 +152,17 @@ So ist es abgesichert:
 - Bestätigt wird durch Eintippen von LÖSCHEN und eine letzte Rückfrage.
 - Die Leitung bekommt vorher „Bestand jetzt sichern“ angeboten.
 - Es wird nur diese Fassung gelöscht. Die Kasseler BARRY und andere Apps unter derselben Adresse bleiben unberührt.
+
+## Onboarding-Mappe für neue Mitglieder
+
+Unter **Organisation & Termine → 📘 Onboarding-Mappe** (nur Leitung) entsteht die Mappe für neue Mitglieder als Druck oder PDF (A4 quer).
+
+- Ansprechpartner kommen aus den Rollen Staffelleitung und Bereitschaftsleitung (Name und Telefon aus Verwaltung → Personen). Nach einer Wahl genügt es, die Rollen anzupassen; die Amtsbezeichnung legst du einmal fest.
+- Weitere Ansprechpartner (Kreisverband, Ortsverein) pflegst du als Liste.
+- Fahrzeuge, Sanitätsmaterial und wichtige Termine der nächsten 12 Monate kommen automatisch dazu.
+- Die Texte sind allgemein gehalten. Stellen mit „[bitte ergänzen]“ füllst du einmal unter „Textbausteine“ für deine Staffel aus.
+
+Eine Übersicht aller fest eingebauten Inhalte und einlesbaren Dateien steht in der Hilfe unter „📦 Einlesepakete und Daten je Fassung“.
 
 ## Daten und Datenschutz
 
